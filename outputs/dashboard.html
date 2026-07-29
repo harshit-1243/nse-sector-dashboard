@@ -1,0 +1,541 @@
+<title>NSE Sector Performance — FY2023–26 Review</title>
+<style>
+  :root {
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+    /* light theme (default) — cool paper ground, ink text */
+    --bg: #F1F2EF;
+    --surface: #FBFBF9;
+    --surface-2: #E9EAE4;
+    --ink: #161B24;
+    --ink-soft: #4A5261;
+    --ink-faint: #8A909C;
+    --line: #D9DBD3;
+    --brand: #22314F;
+    --brand-ink: #FBFBF9;
+    --gain: #1C8F60;
+    --loss: #C93D3D;
+    --grid: rgba(20,27,36,0.07);
+    --shadow: 0 1px 2px rgba(20,27,36,.05), 0 8px 24px rgba(20,27,36,.05);
+
+    /* sector series hues — kept independent of chrome so data ≠ UI color */
+    --c-Auto: #D98324;
+    --c-Banking: #7B5EA7;
+    --c-FMCG: #4C9A76;
+    --c-IT: #3E7CB1;
+    --c-Pharma: #C2506B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1626;
+      --surface: #151E30;
+      --surface-2: #1E2942;
+      --ink: #EAECEF;
+      --ink-soft: #A6AEBD;
+      --ink-faint: #6E7789;
+      --line: #26304A;
+      --brand: #8FA9D6;
+      --brand-ink: #0F1626;
+      --gain: #35C88D;
+      --loss: #F06B6B;
+      --grid: rgba(234,236,239,0.08);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#F1F2EF; --surface:#FBFBF9; --surface-2:#E9EAE4; --ink:#161B24;
+    --ink-soft:#4A5261; --ink-faint:#8A909C; --line:#D9DBD3; --brand:#22314F;
+    --brand-ink:#FBFBF9; --gain:#1C8F60; --loss:#C93D3D; --grid:rgba(20,27,36,0.07);
+    --shadow:0 1px 2px rgba(20,27,36,.05), 0 8px 24px rgba(20,27,36,.05);
+  }
+  :root[data-theme="dark"] {
+    --bg:#0F1626; --surface:#151E30; --surface-2:#1E2942; --ink:#EAECEF;
+    --ink-soft:#A6AEBD; --ink-faint:#6E7789; --line:#26304A; --brand:#8FA9D6;
+    --brand-ink:#0F1626; --gain:#35C88D; --loss:#F06B6B; --grid:rgba(234,236,239,0.08);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .page {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(18px, 4vw, 48px);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex; flex-wrap: wrap; gap: 16px 24px;
+    align-items: flex-end; justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 2px; background: var(--brand); display: inline-block;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.04; margin: 10px 0 0; letter-spacing: -.01em;
+    text-wrap: balance; max-width: 15ch;
+  }
+  .masthead-meta {
+    text-align: right; font-size: 13px; color: var(--ink-soft);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .masthead-meta .big { font-family: var(--font-display); font-size: 22px; color: var(--ink); }
+  .theme-toggle {
+    margin-top: 6px; align-self: flex-end;
+    background: var(--surface); color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-family: var(--font-sans);
+    cursor: pointer; transition: color .15s, border-color .15s;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .lede {
+    font-family: var(--font-display); font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--ink-soft); max-width: 62ch; margin: 20px 0 0; line-height: 1.55;
+  }
+  .lede b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- section scaffolding ---------- */
+  section { margin-top: clamp(30px, 5vw, 48px); }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .sec-num {
+    font-family: var(--font-mono); font-size: 12px; color: var(--brand);
+    font-weight: 700; letter-spacing: .05em;
+  }
+  .sec-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; }
+  .sec-sub { color: var(--ink-faint); font-size: 13px; margin-left: auto; text-align: right; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; box-shadow: var(--shadow);
+  }
+
+  /* ---------- KPI strip ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { padding: 16px 16px 18px; position: relative; overflow: hidden; }
+  .kpi .label {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600;
+  }
+  .kpi .val {
+    font-family: var(--font-display); font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700; margin-top: 8px; letter-spacing: -.01em;
+  }
+  .kpi .sub { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+  .kpi .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+  .val.gain { color: var(--gain); }
+
+  /* ---------- charts ---------- */
+  .chart-wrap { position: relative; padding: 18px 18px 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .lg {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+    border-radius: 999px; padding: 4px 11px 4px 9px; font-size: 12.5px;
+    font-family: var(--font-sans); cursor: pointer; transition: all .14s;
+  }
+  .lg .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .lg[aria-pressed="false"] { opacity: .4; }
+  .lg:hover { border-color: var(--ink-faint); color: var(--ink); }
+  .lg:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .lg .lgval { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+  svg { display: block; width: 100%; height: auto; }
+  .axis text { fill: var(--ink-faint); font-family: var(--font-mono); font-size: 11px; }
+  .axis line, .axis path { stroke: var(--line); }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .baseline { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+
+  .tt {
+    position: absolute; pointer-events: none; z-index: 5;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; box-shadow: var(--shadow); padding: 9px 11px;
+    font-size: 12px; min-width: 150px; opacity: 0; transition: opacity .1s;
+    color: var(--ink);
+  }
+  .tt .tt-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); margin-bottom: 6px; }
+  .tt .tt-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+  .tt .tt-row .nm { display: flex; align-items: center; gap: 6px; }
+  .tt .tt-row .sw { width: 8px; height: 8px; border-radius: 50%; }
+  .tt .tt-row .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ---------- heatmap ---------- */
+  .heat { padding: 18px; }
+  .heat-grid { display: grid; grid-template-columns: 68px repeat(5, 1fr); gap: 4px; }
+  .heat-grid .h-corner { }
+  .heat-grid .h-col { font-size: 11px; color: var(--ink-soft); text-align: center; padding-bottom: 2px; font-weight: 600; }
+  .heat-grid .h-row { font-size: 11px; color: var(--ink-soft); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-weight: 600; }
+  .cell {
+    aspect-ratio: 1 / 1; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; color: #10140c;
+  }
+  .cell.diag { background: var(--surface-2) !important; color: var(--ink-faint); font-weight: 500; }
+  .heat-scale { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11.5px; color: var(--ink-faint); }
+  .heat-scale .bar { height: 8px; flex: 1; border-radius: 4px;
+    background: linear-gradient(90deg, hsl(145 52% 55%), hsl(78 55% 55%), hsl(10 62% 58%)); }
+
+  /* ---------- table ---------- */
+  .tbl-wrap { overflow-x: auto; }
+  table.sect { width: 100%; border-collapse: collapse; min-width: 640px; }
+  table.sect th {
+    text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; padding: 0 16px 10px; border-bottom: 1px solid var(--line);
+  }
+  table.sect th.r, table.sect td.r { text-align: right; }
+  table.sect td { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  table.sect tr:last-child td { border-bottom: none; }
+  .sec-name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .sec-name .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .retbar-track { position: relative; height: 22px; background: var(--surface-2); border-radius: 4px; min-width: 120px; }
+  .retbar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .retbar-val { position: relative; z-index: 2; padding-left: 8px; line-height: 22px; font-size: 12.5px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .stock { font-family: var(--font-mono); font-size: 12.5px; }
+  .stock .pct { font-weight: 600; }
+  .up { color: var(--gain); } .down { color: var(--loss); }
+
+  /* ---------- footer ---------- */
+  .caveat {
+    margin-top: 34px; border-left: 3px solid var(--brand); background: var(--surface);
+    border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 13px; color: var(--ink-soft);
+  }
+  .caveat b { color: var(--ink); }
+  .colophon {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Sector Desk · NSE Equity Research</div>
+      <h1>Indian Market Sector Performance</h1>
+    </div>
+    <div class="masthead-meta">
+      <span>Review window</span>
+      <span class="big tnum">FY2023 – 2026</span>
+      <span class="tnum">19 of 20 stocks · 5 sectors</span>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle light/dark theme">◐ Theme</button>
+    </div>
+  </header>
+
+  <p class="lede">
+    Three years, twenty NSE large-caps, five sectors. This desk note ranks each sector by
+    <b>return</b>, weighs it against <b>risk</b>, and maps how the sectors <b>move together</b> —
+    the three questions behind any diversification decision. All figures are computed from daily
+    split/dividend-adjusted closes; nothing is illustrative.
+  </p>
+
+  <!-- KPI STRIP -->
+  <div class="kpis" id="kpis"></div>
+
+  <!-- HERO LINE CHART -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Growth of the sector, rebased to 100</h2>
+      <span class="sec-sub">Sector-average index · weekly · click a sector to isolate</span>
+    </div>
+    <div class="card chart-wrap">
+      <div class="legend" id="lineLegend"></div>
+      <div style="position:relative;">
+        <svg id="lineChart" viewBox="0 0 1000 540" role="img" aria-label="Sector normalized price over time"></svg>
+        <div class="tt" id="lineTip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK/RETURN + CORRELATION -->
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">Risk vs. return</h2>
+        </div>
+        <div class="card chart-wrap">
+          <svg id="scatter" viewBox="0 0 520 400" role="img" aria-label="Risk versus return scatter by sector"></svg>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">How sectors co-move</h2>
+        </div>
+        <div class="card heat">
+          <div class="heat-grid" id="heat"></div>
+          <div class="heat-scale">
+            <span>Diversifying&nbsp;(low ρ)</span>
+            <span class="bar"></span>
+            <span>Moves together&nbsp;(high ρ)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Sector scorecard</h2>
+      <span class="sec-sub">Best &amp; worst constituent by cumulative return</span>
+    </div>
+    <div class="card tbl-wrap">
+      <table class="sect">
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th>Avg cumulative return</th>
+            <th class="r">Ann. volatility</th>
+            <th>Best stock</th>
+            <th>Worst stock</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="caveat" id="caveat"></div>
+
+  <div class="colophon">
+    <span>Source: Yahoo Finance via <span class="stock">yfinance</span> · adjusted daily closes · 2023-01-02 → 2025-12-31</span>
+    <span>Built from the pipeline's Tableau-ready CSVs</span>
+  </div>
+</div>
+
+<script>
+const DATA = {"window":"2023-01-02 to 2025-12-31","dates":["2023-01-06","2023-01-13","2023-01-20","2023-01-27","2023-02-03","2023-02-10","2023-02-17","2023-02-24","2023-03-03","2023-03-10","2023-03-17","2023-03-24","2023-03-31","2023-04-07","2023-04-14","2023-04-21","2023-04-28","2023-05-05","2023-05-12","2023-05-19","2023-05-26","2023-06-02","2023-06-09","2023-06-16","2023-06-23","2023-06-30","2023-07-07","2023-07-14","2023-07-21","2023-07-28","2023-08-04","2023-08-11","2023-08-18","2023-08-25","2023-09-01","2023-09-08","2023-09-15","2023-09-22","2023-09-29","2023-10-06","2023-10-13","2023-10-20","2023-10-27","2023-11-03","2023-11-10","2023-11-17","2023-11-24","2023-12-01","2023-12-08","2023-12-15","2023-12-22","2023-12-29","2024-01-05","2024-01-12","2024-01-19","2024-01-26","2024-02-02","2024-02-09","2024-02-16","2024-02-23","2024-03-01","2024-03-08","2024-03-15","2024-03-22","2024-03-29","2024-04-05","2024-04-12","2024-04-19","2024-04-26","2024-05-03","2024-05-10","2024-05-17","2024-05-24","2024-05-31","2024-06-07","2024-06-14","2024-06-21","2024-06-28","2024-07-05","2024-07-12","2024-07-19","2024-07-26","2024-08-02","2024-08-09","2024-08-16","2024-08-23","2024-08-30","2024-09-06","2024-09-13","2024-09-20","2024-09-27","2024-10-04","2024-10-11","2024-10-18","2024-10-25","2024-11-01","2024-11-08","2024-11-15","2024-11-22","2024-11-29","2024-12-06","2024-12-13","2024-12-20","2024-12-27","2025-01-03","2025-01-10","2025-01-17","2025-01-24","2025-01-31","2025-02-07","2025-02-14","2025-02-21","2025-02-28","2025-03-07","2025-03-14","2025-03-21","2025-03-28","2025-04-04","2025-04-11","2025-04-18","2025-04-25","2025-05-02","2025-05-09","2025-05-16","2025-05-23","2025-05-30","2025-06-06","2025-06-13","2025-06-20","2025-06-27","2025-07-04","2025-07-11","2025-07-18","2025-07-25","2025-08-01","2025-08-08","2025-08-15","2025-08-22","2025-08-29","2025-09-05","2025-09-12","2025-09-19","2025-09-26","2025-10-03","2025-10-10","2025-10-17","2025-10-24","2025-10-31","2025-11-07","2025-11-14","2025-11-21","2025-11-28","2025-12-05","2025-12-12","2025-12-19","2025-12-26","2026-01-02"],"series":{"Auto":[100.61,102.21,101.5,106.22,108.04,106.73,106.67,104.05,102.41,102.14,99.49,98.77,99.71,102.32,106.19,106.14,107.79,109.09,112.88,111.2,114.17,116.58,118.61,118.44,116.36,122.29,126.82,126.06,126.13,124.54,122.28,122.92,123.64,122.67,128.7,128.93,134.16,133.12,132.61,130.76,133.19,137.27,134.23,131.93,134.08,138.53,140.53,143.86,145.42,147.51,145.75,152.71,150.98,153.42,152.94,156.21,161.34,161.72,174.55,178.76,176.43,182.04,174.22,185.49,189.63,190.03,191.48,191.08,191.67,196.03,195.58,202.09,206.87,203.82,220.99,226.08,217.65,216.72,219.23,214.33,214.97,220.28,218.5,217.9,221.5,224.69,231.05,226.69,237.11,245.98,262.82,246.12,250.94,226.09,218.49,216.31,221.65,211.8,217.55,211.99,216.49,215.77,207.3,212.67,220.84,215.03,210.59,205.05,215.82,225.79,212.74,203.95,194.32,193.84,190.28,200.88,194.54,190.64,191.49,196.95,202.09,204.3,204.08,218.97,215.98,213.17,217.53,212.93,220.43,220.98,220.55,214.21,219.59,218.29,215.75,218.3,222.9,237.03,232.84,247.57,249.25,251.24,244.99,244.58,248.91,256.7,254.85,248.93,249.84,252.11,255.18,256.87,257.7,256.73,254.1,255.99,261.5],"Banking":[97.58,97.66,97.94,92.96,96.0,95.95,95.1,92.18,95.77,93.36,92.13,91.39,94.13,95.43,98.26,98.36,101.49,100.59,102.21,102.09,102.0,101.93,100.73,99.99,99.24,101.45,102.1,102.06,106.23,104.47,101.61,100.21,99.1,99.46,99.5,101.19,103.32,99.27,99.0,98.86,98.56,97.4,95.01,96.95,97.43,96.75,96.98,98.39,104.67,107.05,105.73,107.26,105.93,105.02,101.06,100.24,103.09,104.1,105.83,106.93,108.28,109.61,107.03,108.29,108.81,110.63,111.19,109.4,109.79,111.31,110.17,111.92,113.92,113.6,115.26,115.08,118.32,120.65,122.18,121.49,122.82,120.58,120.17,117.87,117.9,118.94,119.35,117.13,119.9,124.33,124.06,119.56,120.12,122.5,120.14,122.43,122.72,119.53,122.19,124.63,127.58,128.59,122.47,123.14,121.98,116.85,116.76,117.41,120.84,120.36,119.53,118.73,116.46,118.38,120.13,126.11,129.21,127.96,126.27,133.42,133.71,134.2,130.71,134.54,134.24,134.89,135.82,133.21,135.28,138.33,136.58,137.01,136.27,137.6,135.21,133.49,135.15,134.65,131.62,132.12,133.76,135.79,133.16,135.85,138.04,141.46,139.95,139.03,139.43,140.91,141.4,143.03,143.09,142.22,141.88,141.44,142.4],"FMCG":[101.14,100.87,99.73,101.59,105.72,104.32,104.56,103.42,102.81,102.45,102.1,101.84,104.65,104.87,105.12,107.54,111.43,112.86,113.08,112.38,114.73,117.05,117.24,121.29,119.13,120.81,122.51,123.41,123.36,119.95,117.86,114.45,114.55,115.17,113.82,114.32,115.24,115.03,114.77,115.45,117.66,117.11,115.95,116.62,117.67,118.82,117.83,121.44,121.39,121.39,124.44,128.47,128.68,125.13,125.18,122.19,121.25,118.09,116.97,119.02,119.26,118.93,119.51,118.52,119.49,117.77,117.25,115.04,117.53,116.52,120.62,119.42,121.1,118.1,125.81,124.54,122.27,124.57,126.73,131.41,134.25,134.72,132.81,134.59,135.35,136.71,136.02,136.58,140.61,143.75,145.26,140.24,135.85,132.42,127.7,128.86,128.36,119.73,121.43,122.51,121.94,120.59,117.51,119.16,121.32,120.94,118.74,120.36,123.42,118.44,116.83,114.86,112.08,114.54,114.21,115.9,116.89,117.4,122.91,124.83,124.2,122.42,122.78,125.8,125.6,124.5,126.04,123.95,124.11,126.9,125.84,128.11,129.09,123.72,127.0,123.13,121.98,125.78,128.59,131.02,132.31,130.14,127.43,128.33,128.08,133.31,132.44,130.63,130.6,129.18,129.52,129.23,128.29,126.56,128.15,128.79,129.4],"IT":[97.52,101.51,103.92,104.12,107.36,107.07,106.26,103.74,102.52,102.15,99.14,95.7,98.18,98.45,97.28,93.84,96.6,96.23,97.57,97.74,101.44,101.4,98.93,99.2,99.42,102.42,102.22,105.7,102.38,101.75,104.74,105.62,105.22,105.24,106.83,110.52,114.22,111.8,108.44,110.08,109.54,108.09,106.12,106.28,105.26,110.13,109.81,111.92,115.13,123.19,122.94,123.0,120.61,126.39,130.1,127.86,131.21,133.8,138.59,137.08,135.41,134.48,136.0,127.26,125.99,126.85,125.61,119.95,121.65,117.94,117.78,118.87,119.82,115.71,125.4,123.68,125.52,128.71,133.79,138.93,142.06,143.52,139.56,137.06,143.71,143.73,149.89,147.33,151.97,147.29,148.92,147.31,148.07,148.75,147.76,143.81,149.54,150.54,153.34,151.87,157.42,161.8,155.9,155.75,155.16,159.03,148.6,154.85,152.57,153.1,149.83,147.38,135.63,137.14,131.15,132.8,133.06,121.91,118.93,120.54,127.03,127.78,127.83,134.27,132.23,132.14,131.65,135.88,138.18,137.32,138.44,132.49,130.87,126.59,122.13,121.73,123.46,124.03,123.77,121.3,125.83,126.92,118.45,119.08,125.09,122.37,125.99,125.76,123.76,128.45,129.96,131.23,136.04,135.4,136.32,137.36,134.6],"Pharma":[101.1,101.14,100.89,101.19,96.75,96.95,96.42,95.09,92.26,91.32,91.48,92.22,94.07,95.82,98.98,99.05,99.47,99.67,96.97,93.67,99.51,101.05,100.45,104.09,103.29,107.28,107.78,108.72,111.2,117.51,118.72,120.26,120.13,118.06,117.43,118.81,121.36,117.12,118.66,116.03,116.91,116.89,113.41,113.67,117.46,119.98,120.24,122.13,121.82,120.62,121.7,124.92,127.97,127.26,126.44,128.5,132.26,136.93,137.85,139.9,137.24,140.38,137.93,138.43,138.93,139.9,136.58,133.29,138.78,139.36,133.51,135.7,138.59,137.92,143.52,145.97,143.24,146.06,148.91,149.82,148.57,157.87,159.78,160.04,157.48,160.92,166.25,163.43,168.01,166.8,170.97,167.87,172.19,171.31,165.37,166.62,167.23,160.76,162.64,164.34,164.83,162.21,165.37,169.15,169.12,164.43,163.59,160.07,158.08,163.25,158.15,155.07,149.01,151.88,153.42,161.58,156.52,152.01,153.37,158.25,162.56,163.85,159.91,164.28,164.1,165.1,167.64,170.05,167.66,168.45,170.48,167.95,167.75,169.07,162.92,157.76,164.16,165.52,163.54,161.97,164.67,167.18,157.63,160.4,167.57,169.02,170.31,166.61,166.35,168.81,167.8,170.84,170.38,169.76,168.86,167.28,167.21]},"sectors":[{"sector":"Auto","ret":161.5,"vol":23.97,"best_t":"M&M","best_r":201.37,"worst_t":"MARUTI","worst_r":104.65},{"sector":"Banking","ret":42.4,"vol":20.16,"best_t":"SBIN","best_r":69.64,"worst_t":"KOTAKBANK","worst_r":20.98},{"sector":"FMCG","ret":29.4,"vol":18.37,"best_t":"BRITANNIA","best_r":46.68,"worst_t":"HINDUNILVR","worst_r":-4.36},{"sector":"IT","ret":34.6,"vol":22.75,"best_t":"HCLTECH","best_r":75.48,"worst_t":"TCS","worst_r":7.37},{"sector":"Pharma","ret":67.21,"vol":21.82,"best_t":"DIVISLAB","best_r":93.12,"worst_t":"CIPLA","worst_r":45.0}],"corr":{"Auto":{"Auto":1.0,"Banking":0.219,"FMCG":0.642,"IT":0.316,"Pharma":0.364},"Banking":{"Auto":0.219,"Banking":1.0,"FMCG":0.478,"IT":0.161,"Pharma":0.364},"FMCG":{"Auto":0.642,"Banking":0.478,"FMCG":1.0,"IT":0.347,"Pharma":0.318},"IT":{"Auto":0.316,"Banking":0.161,"FMCG":0.347,"IT":1.0,"Pharma":0.455},"Pharma":{"Auto":0.364,"Banking":0.364,"FMCG":0.318,"IT":0.455,"Pharma":1.0}},"n_stocks":19,"failed":["TATAMOTORS"]};
+
+const SECTORS = ["Auto","Banking","FMCG","IT","Pharma"];
+const COLOR = {};
+SECTORS.forEach(s => COLOR[s] = getComputedStyle(document.documentElement).getPropertyValue('--c-'+s).trim());
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a={}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+/* ---------- KPI strip ---------- */
+(function kpis(){
+  const cards = [
+    {label:"Top sector · return", val:"+161.5%", sub:"Auto · 3-yr cumulative", rail:COLOR.Auto, gain:true},
+    {label:"Lowest risk", val:"18.4%", sub:"FMCG · annualized volatility", rail:COLOR.FMCG},
+    {label:"Best diversifier", val:"ρ 0.16", sub:"Banking + IT · least co-movement", rail:COLOR.IT},
+    {label:"Best single stock", val:"+201.4%", sub:"M&M · Auto", rail:COLOR.Auto, gain:true},
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(c => `
+    <div class="card kpi">
+      <span class="rail" style="background:${c.rail}"></span>
+      <div class="label">${c.label}</div>
+      <div class="val ${c.gain?'gain':''} tnum">${c.val}</div>
+      <div class="sub">${c.sub}</div>
+    </div>`).join('');
+})();
+
+/* ---------- LINE CHART ---------- */
+const hidden = new Set();
+(function lineChart(){
+  const svg = document.getElementById('lineChart');
+  const W=1000,H=540, ML=46,MR=16,MT=18,MB=34;
+  const pw=W-ML-MR, ph=H-MT-MB;
+  const n = DATA.dates.length;
+  const YMIN=85, YMAX=275;
+  const x = i => ML + (i/(n-1))*pw;
+  const y = v => MT + (1-(v-YMIN)/(YMAX-YMIN))*ph;
+
+  // horizontal gridlines + labels
+  [100,150,200,250].forEach(g=>{
+    svg.appendChild(el('line',{class:'gridline',x1:ML,x2:W-MR,y1:y(g),y2:y(g)}));
+    const t=el('text',{class:'',x:ML-8,y:y(g)+4,'text-anchor':'end'}); t.setAttribute('fill','var(--ink-faint)');
+    t.style.fontFamily='var(--font-mono)'; t.style.fontSize='11px'; t.textContent=g; svg.appendChild(t);
+  });
+  // baseline at 100
+  svg.appendChild(el('line',{class:'baseline',x1:ML,x2:W-MR,y1:y(100),y2:y(100)}));
+
+  // year ticks
+  let lastYear=null;
+  DATA.dates.forEach((d,i)=>{
+    const yr=d.slice(0,4);
+    if(yr!==lastYear){ lastYear=yr;
+      svg.appendChild(el('line',{class:'gridline',x1:x(i),x2:x(i),y1:MT,y2:H-MB}));
+      const t=el('text',{x:x(i),y:H-MB+18,'text-anchor':'start'});
+      t.setAttribute('fill','var(--ink-faint)'); t.style.fontFamily='var(--font-mono)'; t.style.fontSize='11px';
+      t.textContent=yr; svg.appendChild(t);
+    }
+  });
+
+  // series paths (Auto drawn last / on top by adding after; but we want draw order stable)
+  SECTORS.forEach(s=>{
+    let dstr="";
+    DATA.series[s].forEach((v,i)=> dstr += (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)+" ");
+    const p=el('path',{d:dstr,fill:'none',stroke:COLOR[s],'stroke-width': s==='Auto'?2.6:1.8,'stroke-linejoin':'round','stroke-linecap':'round'});
+    p.dataset.sector=s; p.style.transition='opacity .2s'; svg.appendChild(p);
+    // endpoint dot
+    const li=DATA.series[s].length-1;
+    const c=el('circle',{cx:x(li),cy:y(DATA.series[s][li]),r:s==='Auto'?4:3.2,fill:COLOR[s]});
+    c.dataset.sectorDot=s; svg.appendChild(c);
+  });
+
+  // hover layer
+  const guide=el('line',{x1:0,x2:0,y1:MT,y2:H-MB,stroke:'var(--ink-faint)','stroke-width':1,'stroke-dasharray':'3 3',opacity:0});
+  svg.appendChild(guide);
+  const hoverDots=SECTORS.map(s=>{const c=el('circle',{r:4,fill:COLOR[s],stroke:'var(--surface)','stroke-width':1.5,opacity:0});svg.appendChild(c);return c;});
+  const tip=document.getElementById('lineTip');
+  const wrap=svg.parentElement;
+
+  function pt(evt){
+    const p=svg.createSVGPoint(); p.x=evt.clientX; p.y=evt.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  svg.addEventListener('mousemove',evt=>{
+    const loc=pt(evt);
+    if(loc.x<ML||loc.x>W-MR){ hide(); return; }
+    let i=Math.round((loc.x-ML)/pw*(n-1)); i=Math.max(0,Math.min(n-1,i));
+    guide.setAttribute('x1',x(i)); guide.setAttribute('x2',x(i)); guide.setAttribute('opacity',1);
+    let rows="";
+    SECTORS.forEach((s,k)=>{
+      if(hidden.has(s)){ hoverDots[k].setAttribute('opacity',0); return; }
+      const v=DATA.series[s][i];
+      hoverDots[k].setAttribute('cx',x(i)); hoverDots[k].setAttribute('cy',y(v)); hoverDots[k].setAttribute('opacity',1);
+      rows+=`<div class="tt-row"><span class="nm"><span class="sw" style="background:${COLOR[s]}"></span>${s}</span><span class="v">${v.toFixed(1)}</span></div>`;
+    });
+    tip.innerHTML=`<div class="tt-date">${DATA.dates[i]}</div>${rows}`;
+    // position tip within wrap (px space)
+    const r=svg.getBoundingClientRect();
+    const px=(x(i)/W)*r.width;
+    const left=Math.min(px+14, r.width-tip.offsetWidth-6);
+    tip.style.left=Math.max(6,left)+'px'; tip.style.top='10px'; tip.style.opacity=1;
+  });
+  svg.addEventListener('mouseleave',hide);
+  function hide(){ guide.setAttribute('opacity',0); tip.style.opacity=0; hoverDots.forEach(d=>d.setAttribute('opacity',0)); }
+
+  // legend
+  const lg=document.getElementById('lineLegend');
+  SECTORS.forEach(s=>{
+    const b=document.createElement('button');
+    b.className='lg'; b.setAttribute('aria-pressed','true');
+    const last=DATA.series[s][DATA.series[s].length-1];
+    b.innerHTML=`<span class="dot" style="background:${COLOR[s]}"></span>${s} <span class="lgval">${last.toFixed(0)}</span>`;
+    b.onclick=()=>{
+      if(hidden.has(s)){hidden.delete(s);b.setAttribute('aria-pressed','true');}
+      else{hidden.add(s);b.setAttribute('aria-pressed','false');}
+      const op=hidden.has(s)?0.08:1;
+      svg.querySelector(`path[data-sector="${s}"]`).style.opacity=op;
+      svg.querySelector(`circle[data-sector-dot="${s}"]`).setAttribute('opacity',hidden.has(s)?0:1);
+    };
+    lg.appendChild(b);
+  });
+})();
+
+/* ---------- SCATTER ---------- */
+(function scatter(){
+  const svg=document.getElementById('scatter');
+  const W=520,H=400,ML=48,MR=18,MT=18,MB=40;
+  const pw=W-ML-MR, ph=H-MT-MB;
+  const XMIN=17,XMAX=25, YMIN=15,YMAX=175;
+  const x=v=>ML+(v-XMIN)/(XMAX-XMIN)*pw;
+  const y=v=>MT+(1-(v-YMIN)/(YMAX-YMIN))*ph;
+  // gridlines
+  [50,100,150].forEach(g=>{ svg.appendChild(el('line',{class:'gridline',x1:ML,x2:W-MR,y1:y(g),y2:y(g)}));
+    const t=el('text',{x:ML-8,y:y(g)+4,'text-anchor':'end'});t.setAttribute('fill','var(--ink-faint)');t.style.fontFamily='var(--font-mono)';t.style.fontSize='11px';t.textContent=g+'%';svg.appendChild(t);});
+  [18,20,22,24].forEach(g=>{ svg.appendChild(el('line',{class:'gridline',x1:x(g),x2:x(g),y1:MT,y2:H-MB}));
+    const t=el('text',{x:x(g),y:H-MB+18,'text-anchor':'middle'});t.setAttribute('fill','var(--ink-faint)');t.style.fontFamily='var(--font-mono)';t.style.fontSize='11px';t.textContent=g+'%';svg.appendChild(t);});
+  // axis titles
+  const ax=el('text',{x:ML+pw/2,y:H-4,'text-anchor':'middle'});ax.setAttribute('fill','var(--ink-soft)');ax.style.fontSize='11px';ax.textContent='Annualized volatility  (risk →)';svg.appendChild(ax);
+  const ay=el('text',{x:14,y:MT+ph/2,'text-anchor':'middle',transform:`rotate(-90 14 ${MT+ph/2})`});ay.setAttribute('fill','var(--ink-soft)');ay.style.fontSize='11px';ay.textContent='Cumulative return  (reward →)';svg.appendChild(ay);
+  // dots
+  DATA.sectors.forEach(d=>{
+    svg.appendChild(el('circle',{cx:x(d.vol),cy:y(d.ret),r:9,fill:COLOR[d.sector],stroke:'var(--surface)','stroke-width':2}));
+    const t=el('text',{x:x(d.vol)+13,y:y(d.ret)+4});t.setAttribute('fill','var(--ink)');t.style.fontSize='12.5px';t.style.fontWeight='600';t.textContent=`${d.sector}`;svg.appendChild(t);
+    const t2=el('text',{x:x(d.vol)+13,y:y(d.ret)+18});t2.setAttribute('fill','var(--ink-faint)');t2.style.fontFamily='var(--font-mono)';t2.style.fontSize='10.5px';t2.textContent=`+${d.ret}% · ${d.vol}%`;svg.appendChild(t2);
+  });
+})();
+
+/* ---------- HEATMAP ---------- */
+(function heat(){
+  const g=document.getElementById('heat');
+  const dark=()=>{const t=document.documentElement.getAttribute('data-theme'); if(t)return t==='dark'; return matchMedia('(prefers-color-scheme: dark)').matches;};
+  function bg(c){ const hue=145-c*135; const L=dark()?46:56; return `hsl(${hue} 50% ${L}%)`; }
+  let html='<div class="h-corner"></div>';
+  SECTORS.forEach(s=> html+=`<div class="h-col">${s}</div>`);
+  SECTORS.forEach(a=>{
+    html+=`<div class="h-row">${a}</div>`;
+    SECTORS.forEach(b=>{
+      const c=DATA.corr[a][b];
+      if(a===b){ html+=`<div class="cell diag">1.00</div>`; }
+      else html+=`<div class="cell" style="background:${bg(c)}">${c.toFixed(2)}</div>`;
+    });
+  });
+  g.innerHTML=html;
+  return heat;
+})();
+
+/* ---------- TABLE ---------- */
+(function table(){
+  const maxRet=Math.max(...DATA.sectors.map(s=>s.ret));
+  const rows=[...DATA.sectors].sort((a,b)=>b.ret-a.ret).map(d=>{
+    const w=Math.max(6,(d.ret/maxRet)*100);
+    const worstCls=d.worst_r<0?'down':'up';
+    return `<tr>
+      <td><span class="sec-name"><span class="swatch" style="background:${COLOR[d.sector]}"></span>${d.sector}</span></td>
+      <td><div class="retbar-track"><div class="retbar-fill" style="width:${w}%;background:${COLOR[d.sector]};opacity:.22"></div><div class="retbar-val">+${d.ret}%</div></div></td>
+      <td class="r tnum">${d.vol}%</td>
+      <td class="stock">${d.best_t} <span class="pct up">+${d.best_r}%</span></td>
+      <td class="stock">${d.worst_t} <span class="pct ${worstCls}">${d.worst_r>0?'+':''}${d.worst_r}%</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tbody').innerHTML=rows;
+})();
+
+/* ---------- CAVEAT ---------- */
+document.getElementById('caveat').innerHTML =
+  `<b>Data note.</b> 19 of the 20 target tickers downloaded cleanly. <b>${DATA.failed.join(', ')}.NS</b> could not be
+   retrieved from Yahoo Finance (a corporate-action / demerger data gap) and was <b>excluded, not imputed</b> — no
+   values were fabricated to fill it. The Auto sector figures are therefore averaged over its 3 remaining constituents
+   (M&M, Maruti, Bajaj Auto). Re-running the pipeline picks the ticker up automatically once the feed is restored.`;
+
+/* ---------- THEME TOGGLE ---------- */
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const sysDark=matchMedia('(prefers-color-scheme: dark)').matches;
+  const next=cur? (cur==='dark'?'light':'dark') : (sysDark?'light':'dark');
+  document.documentElement.setAttribute('data-theme',next);
+  // recolor heatmap for new lightness
+  document.getElementById('heat').innerHTML='';
+  const ev=new Event('rethemeHeat'); // rebuild by re-running IIFE-like: simplest is reload heat
+  rebuildHeat();
+});
+function rebuildHeat(){
+  const g=document.getElementById('heat');
+  const dark=(()=>{const t=document.documentElement.getAttribute('data-theme'); if(t)return t==='dark'; return matchMedia('(prefers-color-scheme: dark)').matches;})();
+  const bg=c=>{const hue=145-c*135; const L=dark?46:56; return `hsl(${hue} 50% ${L}%)`;};
+  let html='<div class="h-corner"></div>';
+  SECTORS.forEach(s=> html+=`<div class="h-col">${s}</div>`);
+  SECTORS.forEach(a=>{ html+=`<div class="h-row">${a}</div>`;
+    SECTORS.forEach(b=>{ const c=DATA.corr[a][b];
+      html+= a===b?`<div class="cell diag">1.00</div>`:`<div class="cell" style="background:${bg(c)}">${c.toFixed(2)}</div>`; });});
+  g.innerHTML=html;
+}
+</script>

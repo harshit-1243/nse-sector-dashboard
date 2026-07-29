@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Note: data/ and outputs/ ARE committed on purpose so the repo is
+# self-contained and viewable/reproducible without re-downloading from Yahoo.

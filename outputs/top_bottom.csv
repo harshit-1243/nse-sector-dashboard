@@ -1,0 +1,11 @@
+Sector,rank,Ticker,cumulative_return,cumulative_return_pct
+Auto,best,M&M.NS,2.013697,201.37
+Auto,worst,MARUTI.NS,1.046513,104.65
+Banking,best,SBIN.NS,0.696374,69.64
+Banking,worst,KOTAKBANK.NS,0.209758,20.98
+FMCG,best,BRITANNIA.NS,0.466792,46.68
+FMCG,worst,HINDUNILVR.NS,-0.043607,-4.36
+IT,best,HCLTECH.NS,0.754767,75.48
+IT,worst,TCS.NS,0.073705,7.37
+Pharma,best,DIVISLAB.NS,0.931178,93.12
+Pharma,worst,CIPLA.NS,0.45001,45.0
